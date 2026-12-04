@@ -7,6 +7,7 @@ on:
 
 jobs:
   test:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,4 +20,4 @@ jobs:
         run: npx tsc --noEmit
       - name: Tests
         run: |
-          for f in __tests__/*.test.*; do npx jest "$f" --runInBand || exit 1; done
+          for f in __tests__/*.test.*; do npx jest "$f" --runInBand --forceExit || exit 1; done
