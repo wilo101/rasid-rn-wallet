@@ -17,10 +17,10 @@ export const ICON = {
 export type IconName = keyof typeof ICON;
 
 export const FACES: Record<string, any> = {
-  'Jerome Bell': require('./faces/jerome.png'),
-  'Cody Fisher': require('./faces/cody.png'),
-  'Kristin Watson': require('./faces/kristin.png'),
-  'Alex Morgan': require('./faces/alex.png'),
-  'Henry Arthur': require('./faces/henry.png'),
-  'Courtney Henry': require('./faces/courtney.png'),
+  'Omar Haddad': require('./faces/omar.png'),
+  'Daniel Reyes': require('./faces/daniel.png'),
+  'Maya Chen': require('./faces/maya.png'),
+  'Nora Ellis': require('./faces/nora.png'),
+  'Karim Soliman': require('./faces/karim.png'),
+  'Layla Hassan': require('./faces/layla.png'),
 };

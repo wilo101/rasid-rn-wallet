@@ -1,14 +1,14 @@
 # Rasid coverage
 
-Reference: "Payno Finance Solution" by Orbix Studio (Behance 255260777). Designer credit: see CREDITS.md.
+Visual inspiration and credit: see CREDITS.md.
 
 ## Built and tested (jest, 37 tests, react-test-renderer)
 Home, Wallet (filters, grouped transactions), Cards (freeze, spending limit, sample card details with show/hide), Profile, Send (keypad, limit error, swipe confirm), Add Money, Bills and Bill Pay, Done, Notifications, Wallet upcoming payments (sample dues; Pay opens the bill, a recorded payment marks it Paid), Wallet activity chart (last 7 days, computed from transactions), Sample sign-in (Create Account / Log in, Verify ID with on-screen sample code 4821, nothing collected or sent), About, QR Pay (paste or sample QR text, order summary, swipe confirm, double-pay refused).
 
-## Not built from the reference
-- Real account creation, login and ID verification (the sample flow is a demo only).
-- User-journey boards: a "Sample journeys" screen (Profile) lists four flows step by step with Try it buttons; the reference journey artwork is not reproduced. The Wallet has a sample activity chart, a spending-by-type card and upcoming payments, but not the reference dashboard layout.
-- Camera QR scanning (text input only, labelled in the UI).
+## Out of scope
+- Real account creation, login and ID verification.
+- Camera QR scanning (text input only).
+- A user-journey boards page: the Profile "Journeys" screen lists four flows with Try it buttons.
 
 ## Sample logic (labelled in the app)
 All balances, transactions, the card number, expiry and CVV and QR orders are sample values stored on the phone. No money moves. No real card or bank data is collected.

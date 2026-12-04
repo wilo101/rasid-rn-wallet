@@ -115,7 +115,7 @@ export function parseQr(raw: string): {ok: true; order: QrOrder} | {ok: false; e
 }
 export const qrPaid = (s: State, ref: string): boolean => s.txs.some(t => t.sub === 'QR payment · ' + ref);
 /** Sample card details. Not a real card number. */
-export const CARD_SAMPLE = {number: '0000 0000 0000 4125', expiry: '09/30', cvv: '000'};
+export const CARD_SAMPLE = {number: '0000 0000 0000 7392', expiry: '09/30', cvv: '000'};
 
 export type DayBar = {label: string; inMinor: number; outMinor: number};
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

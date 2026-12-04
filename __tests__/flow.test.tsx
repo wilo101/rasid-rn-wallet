@@ -30,8 +30,8 @@ const saved = (s: any) => JSON.parse(s.mem[KEY]);
 test('home shows the reference sample values', async () => {
   const {r} = await mount();
   const t = textOf(r);
-  expect(t).toContain('Jerome Bell');
-  expect(t).toContain('$56,751.23');
+  expect(t).toContain('Omar Haddad');
+  expect(t).toContain('$43,825.40');
   expect(t).toContain('$3,600');
   expect(t).toContain('5:32 PM');
   expect(t).toContain('Yesterday, ');
@@ -45,9 +45,9 @@ test('send: keypad then Continue then swipe records the transfer and changes the
   expect(textOf(r)).toContain('Confirm Transfer');
   await swipe(r);
   const s = saved(storage);
-  expect(s.txs[s.txs.length - 1]).toMatchObject({kind: 'send', title: 'Courtney Henry', amountMinor: -25000});
+  expect(s.txs[s.txs.length - 1]).toMatchObject({kind: 'send', title: 'Layla Hassan', amountMinor: -25000});
   expect(textOf(r)).toContain('Transfer recorded');
-  expect(textOf(r)).toContain('$56,501.23');
+  expect(textOf(r)).toContain('$43,575.40');
 });
 test('send: amount over the monthly limit shows an error and records nothing', async () => {
   const {r, storage} = await mount();
@@ -85,7 +85,7 @@ test('pay a bill records it', async () => {
 test('hide balance masks amounts and persists', async () => {
   const {r, storage} = await mount();
   await press(r, 'Hide balance');
-  expect(textOf(r)).not.toContain('56,751.23');
+  expect(textOf(r)).not.toContain('43,825.40');
   expect(saved(storage).hide).toBe(true);
 });
 test('freeze blocks sending, unfreeze allows it', async () => {
@@ -103,7 +103,7 @@ test('saved data is restored on the next launch', async () => {
   const first = await mount();
   await press(first.r, 'Hide balance');
   const again = await mount(first.storage);
-  expect(textOf(again.r)).not.toContain('56,751.23');
+  expect(textOf(again.r)).not.toContain('43,825.40');
 });
 
 test('qr: sample loads, swipe records the payment once, same reference is refused', async () => {
@@ -135,11 +135,11 @@ test('qr: bad text shows an error and nothing is recorded', async () => {
 test('cards: details are hidden until Show, then hide again', async () => {
   const {r} = await mount();
   await press(r, 'Cards'); await press(r, 'Card details');
-  expect(textOf(r)).not.toContain('0000 0000 0000 4125');
+  expect(textOf(r)).not.toContain('0000 0000 0000 7392');
   await press(r, 'Show card details');
-  expect(textOf(r)).toContain('0000 0000 0000 4125'); expect(textOf(r)).toContain('Sample numbers, not a real card');
+  expect(textOf(r)).toContain('0000 0000 0000 7392'); expect(textOf(r)).toContain('Sample numbers, not a real card');
   await press(r, 'Hide card details');
-  expect(textOf(r)).not.toContain('0000 0000 0000 4125');
+  expect(textOf(r)).not.toContain('0000 0000 0000 7392');
 });
 
 test('sample sign-in: wrong code errors, right code verifies, nothing is stored', async () => {

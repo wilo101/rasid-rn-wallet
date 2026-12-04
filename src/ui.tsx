@@ -112,7 +112,7 @@ export const Keypad = ({onKey, noDot}: {onKey: (k: string) => void; noDot?: bool
   );
 };
 
-/** Bottom sheet with a round close button above it, as in the reference. */
+/** Bottom sheet with a round close button above it. */
 export function Sheet({visible, onClose, children, title, subtitle}: {visible: boolean; onClose: () => void; children: React.ReactNode; title?: string; subtitle?: string}) {
   const v = useRef(new Animated.Value(0)).current;
   const [mounted, setMounted] = useState(visible);

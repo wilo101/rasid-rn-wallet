@@ -20,12 +20,12 @@ test('amount parsing and display', () => {
   expect(amountMinor('')).toBe(0);
   expect(amountText('1250.5')).toBe('1,250.5');
   expect(amountText('')).toBe('0.00');
-  expect(money(5675123)).toBe('56,751.23');
+  expect(money(4382540)).toBe('43,825.40');
   expect(money(-1099)).toBe('-10.99');
 });
 test('seed matches the reference sample values', () => {
   const s = seedState(NOW);
-  expect(balance(s)).toBe(5675123);
+  expect(balance(s)).toBe(4382540);
   expect(limitLeft(s, NOW)).toBe(360000);
   expect(s.txs.slice(0, 3).map(t => t.amountMinor)).toEqual([8089, -1099, -1500]);
 });
@@ -60,7 +60,7 @@ test('parseQr rejects malformed, foreign, repeated and unknown input', () => {
 test('qrPaid and sample card details', () => {
   const s = seedState(new Date(2026, 10, 28)); expect(qrPaid(s, 'Q1001')).toBe(false);
   expect(qrPaid({...s, txs: [...s.txs, {id: 'x', kind: 'send', title: 'A', sub: 'QR payment · Q1001', amountMinor: -1, date: '2026-11-28', time: '10:00'}]}, 'Q1001')).toBe(true);
-  expect(CARD_SAMPLE.number.endsWith('4125')).toBe(true);
+  expect(CARD_SAMPLE.number.endsWith('7392')).toBe(true);
 });
 
 test('dailyBars sums in and out per day over 7 days', () => {
