@@ -1,3 +1,4 @@
+import type {Storage} from './src/db';
 import React, {useEffect, useRef, useState} from 'react';
 import {Animated, Easing, ImageBackground, Platform, SafeAreaView, StatusBar, Text, View} from 'react-native';
 import {ART} from './src/assets';
@@ -96,9 +97,9 @@ export function Shell({initial}: {initial?: Route[]}) {
   );
 }
 
-export default function App() {
+export default function App({storage}: {storage?: Storage} = {}) {
   return (
-    <Provider>
+    <Provider storage={storage}>
       <Shell />
     </Provider>
   );

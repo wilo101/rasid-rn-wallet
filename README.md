@@ -1,5 +1,21 @@
 # Rasid
 
+## Run the actual mobile app with Expo
+
+```sh
+npm ci
+npm start
+```
+
+Open the QR code in Expo Go on iOS or Android, with a client compatible
+with Expo SDK 58. The app loads the original fonts and uses Expo SQLite
+for local data; this is the actual app, not the separate browser preview.
+Expo Go and bare React Native installations have separate app storage.
+
+For a non-device bundle check: `npm run export:expo` builds both mobile
+bundles. The checked-in bare React Native files remain in place; their
+original Metro command is available as `npm run start:bare`.
+
 React Native app (bare, TypeScript), English LTR, USD. A wallet: balance, send money, add money, pay bills, a transactions list and a card screen. The visual direction was inspired by a public wallet UI concept (see CREDITS.md); the screens, copy, names, figures, art and code here are my own. Not affiliated with any bank. Everything runs on the device: no backend, bank or payment provider.
 
 ## Run
