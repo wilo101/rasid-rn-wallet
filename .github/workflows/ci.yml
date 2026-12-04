@@ -18,4 +18,5 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
       - name: Tests
-        run: npx jest --runInBand
+        run: |
+          for f in __tests__/*.test.*; do npx jest "$f" --runInBand || exit 1; done
